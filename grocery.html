@@ -1,0 +1,1582 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sainik Canteen | Smart Grocery Management</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
+
+:root {
+    --green:#123d2b;
+    --green2:#1c6243;
+    --mint:#e6f2e9;
+    --gold:#d6a84f;
+    --cream:#f7f8f3;
+    --white:#fff;
+    --text:#20332a;
+    --muted:#758178;
+    --border:#e6ebe5;
+    --red:#d94c4c;
+    --shadow:0 12px 35px rgba(20,55,37,.08);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+    font-family:'DM Sans',sans-serif;
+    background:var(--cream);
+    color:var(--text);
+}
+
+button,input,select{font:inherit}
+button{cursor:pointer}
+img{max-width:100%}
+
+.navbar{
+    background:var(--green);
+    color:white;
+    padding:17px 6%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+    position:sticky;
+    top:0;
+    z-index:50;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.brand-icon{
+    width:43px;height:43px;
+    background:var(--gold);
+    color:var(--green);
+    border-radius:12px;
+    display:grid;
+    place-items:center;
+    font-size:23px;
+}
+
+.brand h2{
+    font-family:'Playfair Display',serif;
+    font-size:21px;
+}
+
+.brand small{
+    display:block;
+    color:#c8d8ce;
+    font-size:10px;
+    letter-spacing:2px;
+}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.nav-links button{
+    background:transparent;
+    border:0;
+    color:white;
+    padding:10px 14px;
+    border-radius:8px;
+}
+
+.nav-links button:hover{background:#ffffff1c}
+
+.nav-links .admin-nav{
+    background:var(--gold);
+    color:var(--green);
+    font-weight:700;
+}
+
+.menu-toggle{
+    display:none;
+    background:none;
+    color:white;
+    border:0;
+    font-size:25px;
+}
+
+.page{display:none}
+.page.active{display:block}
+
+.container{
+    width:min(1160px,90%);
+    margin:auto;
+}
+
+.hero{
+    background:linear-gradient(115deg,#103c29,#236344);
+    color:white;
+    padding:75px 0 85px;
+    position:relative;
+    overflow:hidden;
+}
+
+.hero:after{
+    content:'';
+    position:absolute;
+    width:380px;height:380px;
+    border:1px solid #ffffff20;
+    border-radius:50%;
+    right:-100px;top:-150px;
+    box-shadow:0 0 0 50px #ffffff08,0 0 0 100px #ffffff05;
+}
+
+.hero-content{position:relative;z-index:1;max-width:650px}
+
+.eyebrow{
+    color:var(--gold);
+    text-transform:uppercase;
+    letter-spacing:3px;
+    font-size:12px;
+    font-weight:700;
+    margin-bottom:18px;
+}
+
+.hero h1{
+    font-family:'Playfair Display',serif;
+    font-size:clamp(36px,6vw,62px);
+    line-height:1.12;
+    margin-bottom:20px;
+}
+
+.hero p{
+    color:#d5e3d9;
+    line-height:1.8;
+    max-width:550px;
+    margin-bottom:28px;
+}
+
+.btn{
+    border:0;
+    border-radius:9px;
+    padding:12px 20px;
+    font-weight:700;
+    transition:.2s;
+}
+
+.btn:hover{transform:translateY(-2px)}
+
+.btn-gold{background:var(--gold);color:var(--green)}
+.btn-green{background:var(--green);color:white}
+.btn-light{background:var(--mint);color:var(--green)}
+.btn-danger{background:#fff0f0;color:var(--red)}
+.btn-outline{border:1px solid var(--border);background:white;color:var(--text)}
+
+.section{padding:55px 0}
+
+.section-heading{
+    display:flex;
+    justify-content:space-between;
+    align-items:end;
+    gap:15px;
+    margin-bottom:27px;
+}
+
+.section-heading h2{
+    font-family:'Playfair Display',serif;
+    font-size:30px;
+}
+
+.section-heading p{color:var(--muted);font-size:14px;margin-top:6px}
+
+.category-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:17px;
+}
+
+.category-card{
+    background:white;
+    padding:24px 18px;
+    border:1px solid var(--border);
+    border-radius:15px;
+    text-align:center;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.category-card:hover{
+    transform:translateY(-5px);
+    box-shadow:var(--shadow);
+    border-color:var(--gold);
+}
+
+.category-card .emoji{font-size:34px;margin-bottom:12px}
+.category-card h3{font-size:15px}
+.category-card p{font-size:12px;color:var(--muted);margin-top:5px}
+
+.product-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+}
+
+.product-card{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:15px;
+    overflow:hidden;
+    transition:.2s;
+}
+
+.product-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+
+.product-image{
+    height:175px;
+    background:#edf3ed;
+    display:grid;
+    place-items:center;
+    overflow:hidden;
+    font-size:55px;
+    color:var(--green);
+}
+
+.product-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.product-info{padding:17px}
+
+.product-category{
+    font-size:10px;
+    color:var(--green2);
+    text-transform:uppercase;
+    font-weight:800;
+    letter-spacing:1px;
+}
+
+.product-info h3{font-size:16px;margin:8px 0}
+
+.product-description{
+    font-size:12px;
+    color:var(--muted);
+    min-height:35px;
+    line-height:1.5;
+}
+
+.product-bottom{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:15px;
+}
+
+.product-price{font-size:19px;font-weight:800;color:var(--green)}
+
+.stock-label{font-size:11px;font-weight:700}
+.stock-ok{color:#27814e}
+.stock-low{color:#c38b23}
+.stock-out{color:var(--red)}
+
+.page-header{
+    background:var(--mint);
+    padding:45px 0;
+}
+
+.page-header h1{
+    font-family:'Playfair Display',serif;
+    font-size:36px;
+}
+
+.page-header p{color:var(--muted);margin-top:8px}
+
+.toolbar{
+    display:flex;
+    gap:12px;
+    margin-bottom:25px;
+    flex-wrap:wrap;
+}
+
+.toolbar input,.toolbar select,.form-control{
+    border:1px solid var(--border);
+    background:white;
+    padding:12px 14px;
+    border-radius:9px;
+    outline:none;
+    color:var(--text);
+}
+
+.toolbar input{flex:1;min-width:200px}
+.toolbar select{min-width:160px}
+
+.toolbar input:focus,.form-control:focus{
+    border-color:var(--green2);
+    box-shadow:0 0 0 3px #1c624315;
+}
+
+.empty-state{
+    background:white;
+    padding:45px;
+    border-radius:15px;
+    text-align:center;
+    color:var(--muted);
+    grid-column:1/-1;
+}
+
+/* ADMIN */
+
+.admin-wrap{padding:40px 0 65px}
+
+.admin-title{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-bottom:28px;
+}
+
+.admin-title h1{
+    font-family:'Playfair Display',serif;
+    font-size:32px;
+}
+
+.admin-title p{color:var(--muted);font-size:13px;margin-top:5px}
+
+.stats-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:17px;
+    margin-bottom:28px;
+}
+
+.stat-card{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:13px;
+    padding:22px;
+}
+
+.stat-card span{font-size:12px;color:var(--muted)}
+.stat-card h2{font-size:29px;margin-top:9px;color:var(--green)}
+
+.admin-layout{
+    display:grid;
+    grid-template-columns:1fr 1.5fr;
+    gap:20px;
+    align-items:start;
+}
+
+.panel{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:23px;
+    margin-bottom:20px;
+}
+
+.panel h3{font-size:18px;margin-bottom:19px}
+
+.form-group{margin-bottom:14px}
+.form-group label{
+    display:block;
+    font-size:12px;
+    font-weight:700;
+    margin-bottom:7px;
+}
+
+.form-control{width:100%}
+textarea.form-control{resize:vertical;min-height:75px}
+
+.image-upload{
+    border:2px dashed #cbd9ce;
+    border-radius:12px;
+    padding:15px;
+    text-align:center;
+    background:#f8fbf8;
+}
+
+.image-upload input{width:100%;font-size:12px;margin-top:10px}
+
+.image-preview{
+    width:100%;
+    height:145px;
+    object-fit:contain;
+    margin-top:12px;
+    border-radius:9px;
+    display:none;
+    background:#edf3ed;
+}
+
+.upload-help{font-size:11px;color:var(--muted);margin-top:8px}
+
+.admin-table-wrap{overflow-x:auto}
+
+table{width:100%;border-collapse:collapse;min-width:530px}
+th,td{padding:13px 10px;text-align:left;border-bottom:1px solid var(--border);font-size:12px}
+th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.5px}
+
+.table-product{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    font-weight:700;
+}
+
+.table-thumb{
+    width:36px;height:36px;
+    border-radius:7px;
+    object-fit:cover;
+    background:var(--mint);
+    display:grid;
+    place-items:center;
+    font-size:18px;
+    overflow:hidden;
+}
+
+.table-thumb img{width:100%;height:100%;object-fit:cover}
+
+.action-buttons{display:flex;gap:6px}
+.action-buttons button{padding:7px 9px;font-size:11px}
+
+.alert-item{
+    background:#fff8e9;
+    border:1px solid #f2dfb6;
+    border-radius:9px;
+    padding:12px;
+    margin-bottom:9px;
+    font-size:12px;
+}
+
+.history-item{
+    border-bottom:1px solid var(--border);
+    padding:12px 0;
+    font-size:12px;
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+}
+
+.history-item:last-child{border:0}
+
+footer{
+    background:#102f22;
+    color:#d6e2d9;
+    text-align:center;
+    padding:27px 15px;
+    font-size:12px;
+}
+
+footer strong{color:var(--gold)}
+
+/* ADMIN LOCK */
+
+.lock-overlay{
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:200;
+    background:rgba(5,25,16,.82);
+    backdrop-filter:blur(7px);
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.lock-overlay.show{display:flex}
+
+.lock-card{
+    background:white;
+    width:min(410px,100%);
+    border-radius:19px;
+    padding:35px;
+    text-align:center;
+    box-shadow:0 25px 70px #0004;
+}
+
+.lock-icon{
+    width:65px;height:65px;
+    display:grid;
+    place-items:center;
+    margin:0 auto 18px;
+    background:var(--mint);
+    color:var(--green);
+    border-radius:50%;
+    font-size:27px;
+}
+
+.lock-card h2{
+    font-family:'Playfair Display',serif;
+    font-size:26px;
+    margin-bottom:8px;
+}
+
+.lock-card p{font-size:13px;color:var(--muted);margin-bottom:22px}
+
+.lock-card input{
+    width:100%;
+    padding:14px;
+    border:1px solid var(--border);
+    border-radius:9px;
+    text-align:center;
+    font-size:20px;
+    letter-spacing:8px;
+    margin-bottom:13px;
+}
+
+.lock-card .btn{width:100%;margin-bottom:9px}
+
+.lock-error{color:var(--red);font-size:12px;min-height:18px}
+
+.toast{
+    position:fixed;
+    bottom:25px;
+    right:25px;
+    background:var(--green);
+    color:white;
+    padding:14px 20px;
+    border-radius:10px;
+    box-shadow:var(--shadow);
+    z-index:300;
+    display:none;
+    font-size:13px;
+}
+
+.toast.show{display:block;animation:slide .3s ease}
+
+@keyframes slide{
+    from{transform:translateY(15px);opacity:0}
+    to{transform:translateY(0);opacity:1}
+}
+
+@media(max-width:900px){
+    .product-grid{grid-template-columns:repeat(3,1fr)}
+    .stats-grid{grid-template-columns:repeat(2,1fr)}
+    .admin-layout{grid-template-columns:1fr}
+}
+
+@media(max-width:650px){
+    .navbar{padding:14px 5%}
+    .menu-toggle{display:block}
+    .nav-links{
+        display:none;
+        position:absolute;
+        top:70px;left:0;right:0;
+        background:var(--green);
+        padding:15px 5% 22px;
+        flex-direction:column;
+        align-items:stretch;
+    }
+    .nav-links.open{display:flex}
+    .nav-links button{text-align:left}
+    .hero{padding:55px 0}
+    .category-grid{grid-template-columns:repeat(2,1fr)}
+    .product-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+    .product-image{height:135px}
+    .product-info{padding:12px}
+    .product-info h3{font-size:14px}
+    .product-price{font-size:16px}
+    .section{padding:38px 0}
+    .section-heading h2{font-size:24px}
+    .stats-grid{gap:10px}
+    .stat-card{padding:16px}
+    .stat-card h2{font-size:24px}
+    .admin-title h1{font-size:26px}
+    .panel{padding:17px}
+}
+
+@media(max-width:380px){
+    .product-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="brand">
+        <div class="brand-icon">🛒</div>
+        <div>
+            <h2>Sainik Canteen</h2>
+            <small>QUALITY • TRUST • VALUE</small>
+        </div>
+    </div>
+
+    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+
+    <nav class="nav-links" id="navLinks">
+        <button onclick="showPage('home')">Home</button>
+        <button onclick="showPage('products')">Products</button>
+        <button class="admin-nav" onclick="requestAdminAccess()">Admin Panel 🔒</button>
+    </nav>
+</header>
+
+<!-- HOME PAGE -->
+
+<main id="homePage" class="page active">
+    <section class="hero">
+        <div class="container hero-content">
+            <div class="eyebrow">Welcome to Sainik Canteen</div>
+            <h1>Your Everyday Essentials, All in One Place.</h1>
+            <p>
+                Explore our collection of quality groceries, beverages,
+                grains, stationery and daily-use essentials.
+                Check prices from the comfort of your home.
+            </p>
+            <button class="btn btn-gold" onclick="showPage('products')">
+                Explore Products →
+            </button>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-heading">
+                <div>
+                    <h2>Shop by Category</h2>
+                    <p>Find what you need with ease.</p>
+                </div>
+            </div>
+
+            <div class="category-grid">
+                <div class="category-card" onclick="openCategory('Beverages')">
+                    <div class="emoji">🥤</div>
+                    <h3>Beverages</h3>
+                    <p>Drinks and refreshments</p>
+                </div>
+
+                <div class="category-card" onclick="openCategory('Grains & Pulses')">
+                    <div class="emoji">🌾</div>
+                    <h3>Grains & Pulses</h3>
+                    <p>Everyday food essentials</p>
+                </div>
+
+                <div class="category-card" onclick="openCategory('Stationery')">
+                    <div class="emoji">📚</div>
+                    <h3>Stationery</h3>
+                    <p>School and office supplies</p>
+                </div>
+
+                <div class="category-card" onclick="openCategory('Daily Use')">
+                    <div class="emoji">🧴</div>
+                    <h3>Daily Use</h3>
+                    <p>Household essentials</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background:#edf3ed">
+        <div class="container">
+            <div class="section-heading">
+                <div>
+                    <h2>Featured Products</h2>
+                    <p>Some of our popular everyday essentials.</p>
+                </div>
+                <button class="btn btn-green" onclick="showPage('products')">
+                    View All
+                </button>
+            </div>
+            <div class="product-grid" id="featuredProducts"></div>
+        </div>
+    </section>
+</main>
+
+<!-- PRODUCTS PAGE -->
+
+<section id="productsPage" class="page">
+    <div class="page-header">
+        <div class="container">
+            <h1>Our Product Catalogue</h1>
+            <p>Browse products, check prices and explore available stock.</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="container">
+            <div class="toolbar">
+                <input type="search" id="searchInput"
+                    placeholder="Search products..."
+                    oninput="renderProducts()">
+
+                <select id="categoryFilter" onchange="renderProducts()">
+                    <option value="All">All Categories</option>
+                    <option value="Beverages">Beverages</option>
+                    <option value="Grains & Pulses">Grains & Pulses</option>
+                    <option value="Stationery">Stationery</option>
+                    <option value="Daily Use">Daily Use</option>
+                </select>
+
+                <select id="sortFilter" onchange="renderProducts()">
+                    <option value="default">Sort By</option>
+                    <option value="low">Price: Low to High</option>
+                    <option value="high">Price: High to Low</option>
+                    <option value="name">Name: A to Z</option>
+                </select>
+            </div>
+
+            <div class="product-grid" id="allProducts"></div>
+        </div>
+    </div>
+</section>
+
+<!-- ADMIN PAGE -->
+
+<section id="adminPage" class="page">
+    <div class="container admin-wrap">
+
+        <div class="admin-title">
+            <div>
+                <h1>Admin Dashboard</h1>
+                <p>Manage products, prices and inventory.</p>
+            </div>
+            <button class="btn btn-danger" onclick="adminLogout()">
+                Logout ↗
+            </button>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <span>Total Products</span>
+                <h2 id="totalProducts">0</h2>
+            </div>
+            <div class="stat-card">
+                <span>Normal Stock</span>
+                <h2 id="inStock">0</h2>
+            </div>
+            <div class="stat-card">
+                <span>Low Stock</span>
+                <h2 id="lowStock">0</h2>
+            </div>
+            <div class="stat-card">
+                <span>Out of Stock</span>
+                <h2 id="outStock">0</h2>
+            </div>
+        </div>
+
+        <div class="admin-layout">
+
+            <!-- PRODUCT FORM -->
+
+            <div>
+                <div class="panel">
+                    <h3 id="formTitle">＋ Add New Product</h3>
+
+                    <form id="productForm" onsubmit="saveProduct(event)">
+                        <input type="hidden" id="editId">
+
+                        <div class="form-group">
+                            <label>Product Name *</label>
+                            <input class="form-control" id="productName"
+                                required maxlength="60"
+                                placeholder="e.g. Basmati Rice">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Category *</label>
+                            <select class="form-control" id="productCategory" required>
+                                <option value="">Select Category</option>
+                                <option>Beverages</option>
+                                <option>Grains & Pulses</option>
+                                <option>Stationery</option>
+                                <option>Daily Use</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Price (₹) *</label>
+                            <input class="form-control" id="productPrice"
+                                type="number" min="0" step="0.01"
+                                required placeholder="Enter price">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Available Stock *</label>
+                            <input class="form-control" id="productStock"
+                                type="number" min="0" step="1"
+                                required placeholder="Enter quantity">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Description</label>
+                            <textarea class="form-control" id="productDescription"
+                                maxlength="180"
+                                placeholder="Write a short product description"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Product Image</label>
+                            <div class="image-upload">
+                                <div style="font-size:30px">📷</div>
+                                <strong style="font-size:13px">Upload Product Image</strong>
+                                <input type="file" id="productImage"
+                                    accept="image/png,image/jpeg,image/webp">
+                                <p class="upload-help">
+                                    JPG, PNG or WEBP. Maximum size: 1 MB.
+                                </p>
+                                <img id="imagePreview" class="image-preview"
+                                    alt="Product preview">
+                                <button type="button" class="btn btn-danger"
+                                    id="removeImageBtn"
+                                    style="display:none;margin-top:10px"
+                                    onclick="removeProductImage()">
+                                    Remove Image
+                                </button>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-green" id="saveButton"
+                            type="submit" style="width:100%">
+                            Save Product
+                        </button>
+
+                        <button class="btn btn-outline" type="button"
+                            onclick="resetForm()"
+                            style="width:100%;margin-top:9px">
+                            Clear Form
+                        </button>
+                    </form>
+                </div>
+
+                <div class="panel">
+                    <h3>⚠ Low Stock Alerts</h3>
+                    <div id="lowStockAlerts"></div>
+                </div>
+
+                <div class="panel">
+                    <h3>📈 Recent Price History</h3>
+                    <div id="priceHistory"></div>
+                </div>
+            </div>
+
+            <!-- INVENTORY TABLE -->
+
+            <div class="panel">
+                <h3>Inventory Management</h3>
+
+                <div class="toolbar">
+                    <input type="search" id="adminSearch"
+                        placeholder="Search inventory..."
+                        oninput="renderAdminTable()">
+                </div>
+
+                <div class="admin-table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Price</th>
+                                <th>Stock</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<footer>
+    <strong>SAINIK CANTEEN</strong>
+    <p style="margin-top:8px">
+        Your trusted destination for everyday essentials.
+    </p>
+    <p style="margin-top:8px">© 2026 Sainik Canteen. All rights reserved.</p>
+</footer>
+
+<!-- ADMIN LOGIN LOCK -->
+
+<div class="lock-overlay" id="adminLock">
+    <div class="lock-card">
+        <div class="lock-icon">🔐</div>
+        <h2>Admin Access</h2>
+        <p>Enter your administrator PIN to access the dashboard.</p>
+
+        <input type="password" id="adminPinInput"
+            maxlength="12" inputmode="numeric"
+            placeholder="••••"
+            onkeydown="if(event.key==='Enter') verifyAdminPin()">
+
+        <div class="lock-error" id="lockError"></div>
+
+        <button class="btn btn-green" onclick="verifyAdminPin()">
+            Unlock Dashboard
+        </button>
+
+        <button class="btn btn-outline" onclick="closeAdminLock()">
+            Cancel
+        </button>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+
+/* ===================================
+   CONFIGURATION
+=================================== */
+
+// Change this PIN to your own PIN.
+const ADMIN_PIN = "1234";
+
+let selectedImage = "";
+
+/* ===================================
+   INITIAL PRODUCT DATA
+=================================== */
+
+const defaultProducts = [
+    {
+        id:1,
+        name:"Basmati Rice",
+        category:"Grains & Pulses",
+        price:120,
+        stock:25,
+        description:"Premium quality long-grain basmati rice.",
+        emoji:"🍚",
+        image:""
+    },
+    {
+        id:2,
+        name:"Toor Dal",
+        category:"Grains & Pulses",
+        price:145,
+        stock:18,
+        description:"Nutritious and carefully selected pulses.",
+        emoji:"🌾",
+        image:""
+    },
+    {
+        id:3,
+        name:"Mineral Water",
+        category:"Beverages",
+        price:20,
+        stock:50,
+        description:"Refreshing packaged drinking water.",
+        emoji:"💧",
+        image:""
+    },
+    {
+        id:4,
+        name:"Tea Pack",
+        category:"Beverages",
+        price:95,
+        stock:3,
+        description:"Aromatic tea for your everyday refreshment.",
+        emoji:"☕",
+        image:""
+    },
+    {
+        id:5,
+        name:"Notebook",
+        category:"Stationery",
+        price:45,
+        stock:30,
+        description:"Quality notebook for school and office.",
+        emoji:"📒",
+        image:""
+    },
+    {
+        id:6,
+        name:"Ball Pen Pack",
+        category:"Stationery",
+        price:30,
+        stock:0,
+        description:"Smooth writing pens for everyday use.",
+        emoji:"🖊️",
+        image:""
+    },
+    {
+        id:7,
+        name:"Bath Soap",
+        category:"Daily Use",
+        price:35,
+        stock:22,
+        description:"Everyday personal care essential.",
+        emoji:"🧼",
+        image:""
+    },
+    {
+        id:8,
+        name:"Washing Powder",
+        category:"Daily Use",
+        price:110,
+        stock:12,
+        description:"Effective cleaning powder for laundry.",
+        emoji:"🧺",
+        image:""
+    }
+];
+
+let products = loadProducts();
+let priceHistory = loadHistory();
+
+/* ===================================
+   LOCAL STORAGE
+=================================== */
+
+function loadProducts(){
+    try{
+        const saved = localStorage.getItem("sainik_products");
+        return saved ? JSON.parse(saved) : [...defaultProducts];
+    }catch(error){
+        return [...defaultProducts];
+    }
+}
+
+function loadHistory(){
+    try{
+        return JSON.parse(
+            localStorage.getItem("sainik_price_history") || "[]"
+        );
+    }catch(error){
+        return [];
+    }
+}
+
+function saveData(){
+    localStorage.setItem("sainik_products",JSON.stringify(products));
+    localStorage.setItem("sainik_price_history",JSON.stringify(priceHistory));
+}
+
+/* ===================================
+   PAGE NAVIGATION
+=================================== */
+
+function showPage(page){
+
+    if(page === "admin" && sessionStorage.getItem("sainik_admin_unlocked") !== "true"){
+        requestAdminAccess();
+        return;
+    }
+
+    document.querySelectorAll(".page").forEach(p=>{
+        p.classList.remove("active");
+    });
+
+    document.getElementById(page+"Page").classList.add("active");
+
+    document.getElementById("navLinks").classList.remove("open");
+
+    window.scrollTo({top:0,behavior:"smooth"});
+
+    if(page==="home") renderHome();
+    if(page==="products") renderProducts();
+    if(page==="admin") renderAdmin();
+}
+
+function toggleMenu(){
+    document.getElementById("navLinks").classList.toggle("open");
+}
+
+function openCategory(category){
+    document.getElementById("categoryFilter").value=category;
+    showPage("products");
+    renderProducts();
+}
+
+/* ===================================
+   ADMIN LOGIN SYSTEM
+=================================== */
+
+function requestAdminAccess(){
+
+    if(sessionStorage.getItem("sainik_admin_unlocked")==="true"){
+        showPage("admin");
+        return;
+    }
+
+    document.getElementById("adminLock").classList.add("show");
+    document.getElementById("adminPinInput").value="";
+    document.getElementById("lockError").textContent="";
+
+    setTimeout(()=>{
+        document.getElementById("adminPinInput").focus();
+    },100);
+}
+
+function verifyAdminPin(){
+
+    const enteredPin=document.getElementById("adminPinInput").value;
+
+    if(enteredPin===ADMIN_PIN){
+
+        sessionStorage.setItem("sainik_admin_unlocked","true");
+
+        document.getElementById("adminLock").classList.remove("show");
+
+        showPage("admin");
+
+        showToast("Admin login successful!");
+
+    }else{
+
+        document.getElementById("lockError").textContent=
+            "Incorrect PIN. Please try again.";
+
+        document.getElementById("adminPinInput").value="";
+        document.getElementById("adminPinInput").focus();
+    }
+}
+
+function closeAdminLock(){
+    document.getElementById("adminLock").classList.remove("show");
+}
+
+function adminLogout(){
+
+    sessionStorage.removeItem("sainik_admin_unlocked");
+
+    resetForm();
+
+    showPage("home");
+
+    showToast("You have been logged out.");
+}
+
+/* ===================================
+   TOAST MESSAGE
+=================================== */
+
+function showToast(message){
+
+    const toast=document.getElementById("toast");
+
+    toast.textContent=message;
+    toast.classList.add("show");
+
+    clearTimeout(window.toastTimer);
+
+    window.toastTimer=setTimeout(()=>{
+        toast.classList.remove("show");
+    },2800);
+}
+
+/* ===================================
+   PRODUCT DISPLAY
+=================================== */
+
+function getStockStatus(stock){
+
+    if(stock===0){
+        return {text:"Out of Stock",class:"stock-out"};
+    }
+
+    if(stock<=5){
+        return {text:"Low Stock",class:"stock-low"};
+    }
+
+    return {text:"In Stock",class:"stock-ok"};
+}
+
+function escapeHTML(value){
+
+    return String(value ?? "").replace(/[&<>"']/g,char=>({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
+    })[char]);
+}
+
+function productCard(p){
+
+    const status=getStockStatus(Number(p.stock));
+
+    const image=p.image
+        ? `<img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}">`
+        : `<span>${escapeHTML(p.emoji || "🛍️")}</span>`;
+
+    return `
+        <article class="product-card">
+            <div class="product-image">${image}</div>
+
+            <div class="product-info">
+                <div class="product-category">
+                    ${escapeHTML(p.category)}
+                </div>
+
+                <h3>${escapeHTML(p.name)}</h3>
+
+                <p class="product-description">
+                    ${escapeHTML(p.description || "Quality everyday essential.")}
+                </p>
+
+                <div class="product-bottom">
+                    <span class="product-price">
+                        ₹${Number(p.price).toFixed(2)}
+                    </span>
+
+                    <span class="stock-label ${status.class}">
+                        ${status.text}
+                    </span>
+                </div>
+            </div>
+        </article>
+    `;
+}
+
+function renderHome(){
+
+    const featured=products.slice(0,4);
+
+    document.getElementById("featuredProducts").innerHTML=
+        featured.length
+        ? featured.map(productCard).join("")
+        : `<div class="empty-state">No products available yet.</div>`;
+}
+
+function renderProducts(){
+
+    const search=document.getElementById("searchInput").value.toLowerCase();
+    const category=document.getElementById("categoryFilter").value;
+    const sort=document.getElementById("sortFilter").value;
+
+    let filtered=products.filter(p=>{
+
+        const matchesName=p.name.toLowerCase().includes(search);
+        const matchesCategory=category==="All" || p.category===category;
+
+        return matchesName && matchesCategory;
+    });
+
+    if(sort==="low") filtered.sort((a,b)=>a.price-b.price);
+    if(sort==="high") filtered.sort((a,b)=>b.price-a.price);
+    if(sort==="name") filtered.sort((a,b)=>a.name.localeCompare(b.name));
+
+    document.getElementById("allProducts").innerHTML=
+        filtered.length
+        ? filtered.map(productCard).join("")
+        : `<div class="empty-state">
+            <h3>No products found</h3>
+            <p style="margin-top:8px">Try another search or category.</p>
+          </div>`;
+}
+
+/* ===================================
+   IMAGE UPLOAD
+=================================== */
+
+document.getElementById("productImage").addEventListener("change",function(event){
+
+    const file=event.target.files[0];
+
+    if(!file) return;
+
+    const allowedTypes=["image/jpeg","image/png","image/webp"];
+
+    if(!allowedTypes.includes(file.type)){
+        showToast("Please upload JPG, PNG or WEBP image.");
+        this.value="";
+        return;
+    }
+
+    if(file.size>1024*1024){
+        showToast("Image size must be less than 1 MB.");
+        this.value="";
+        return;
+    }
+
+    const reader=new FileReader();
+
+    reader.onload=function(e){
+
+        selectedImage=e.target.result;
+
+        const preview=document.getElementById("imagePreview");
+
+        preview.src=selectedImage;
+        preview.style.display="block";
+
+        document.getElementById("removeImageBtn").style.display="inline-block";
+    };
+
+    reader.readAsDataURL(file);
+});
+
+function removeProductImage(){
+
+    selectedImage="";
+
+    document.getElementById("productImage").value="";
+
+    const preview=document.getElementById("imagePreview");
+
+    preview.src="";
+    preview.style.display="none";
+
+    document.getElementById("removeImageBtn").style.display="none";
+}
+
+/* ===================================
+   ADD AND EDIT PRODUCTS
+=================================== */
+
+function saveProduct(event){
+
+    event.preventDefault();
+
+    const editId=document.getElementById("editId").value;
+
+    const name=document.getElementById("productName").value.trim();
+    const category=document.getElementById("productCategory").value;
+    const price=Number(document.getElementById("productPrice").value);
+    const stock=Number(document.getElementById("productStock").value);
+    const description=document.getElementById("productDescription").value.trim();
+
+    if(!name || !category || !Number.isFinite(price) || price<0 ||
+       !Number.isInteger(stock) || stock<0){
+
+        showToast("Please enter valid product details.");
+        return;
+    }
+
+    if(editId){
+
+        const index=products.findIndex(p=>p.id===Number(editId));
+
+        if(index===-1){
+            showToast("Product not found.");
+            return;
+        }
+
+        const oldProduct=products[index];
+
+        if(oldProduct.price!==price){
+
+            priceHistory.unshift({
+                id:oldProduct.id,
+                name:name,
+                oldPrice:oldProduct.price,
+                newPrice:price,
+                date:new Date().toLocaleString()
+            });
+        }
+
+        products[index]={
+            ...oldProduct,
+            name,
+            category,
+            price,
+            stock,
+            description,
+            image:selectedImage || oldProduct.image || ""
+        };
+
+        showToast("Product updated successfully!");
+
+    }else{
+
+        const newProduct={
+            id:Date.now(),
+            name,
+            category,
+            price,
+            stock,
+            description,
+            emoji:"🛍️",
+            image:selectedImage || ""
+        };
+
+        products.unshift(newProduct);
+
+        showToast("New product added successfully!");
+    }
+
+    saveData();
+    resetForm();
+    renderAdmin();
+}
+
+function editProduct(id){
+
+    const p=products.find(item=>item.id===id);
+
+    if(!p) return;
+
+    document.getElementById("editId").value=p.id;
+    document.getElementById("productName").value=p.name;
+    document.getElementById("productCategory").value=p.category;
+    document.getElementById("productPrice").value=p.price;
+    document.getElementById("productStock").value=p.stock;
+    document.getElementById("productDescription").value=p.description || "";
+
+    selectedImage=p.image || "";
+
+    const preview=document.getElementById("imagePreview");
+
+    if(selectedImage){
+        preview.src=selectedImage;
+        preview.style.display="block";
+        document.getElementById("removeImageBtn").style.display="inline-block";
+    }else{
+        preview.style.display="none";
+        document.getElementById("removeImageBtn").style.display="none";
+    }
+
+    document.getElementById("formTitle").textContent="✎ Edit Product";
+    document.getElementById("saveButton").textContent="Update Product";
+
+    window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function deleteProduct(id){
+
+    const p=products.find(item=>item.id===id);
+
+    if(!p) return;
+
+    const confirmDelete=confirm(`Are you sure you want to delete "${p.name}"?`);
+
+    if(!confirmDelete) return;
+
+    products=products.filter(item=>item.id!==id);
+
+    saveData();
+    renderAdmin();
+
+    showToast("Product deleted successfully.");
+}
+
+function resetForm(){
+
+    document.getElementById("productForm").reset();
+
+    document.getElementById("editId").value="";
+
+    document.getElementById("formTitle").textContent="＋ Add New Product";
+
+    document.getElementById("saveButton").textContent="Save Product";
+
+    removeProductImage();
+}
+
+/* ===================================
+   ADMIN DASHBOARD
+=================================== */
+
+function renderAdmin(){
+
+    const total=products.length;
+    const inStock=products.filter(p=>p.stock>5).length;
+    const low=products.filter(p=>p.stock>0 && p.stock<=5).length;
+    const out=products.filter(p=>p.stock===0).length;
+
+    document.getElementById("totalProducts").textContent=total;
+    document.getElementById("inStock").textContent=inStock;
+    document.getElementById("lowStock").textContent=low;
+    document.getElementById("outStock").textContent=out;
+
+    renderAdminTable();
+    renderAlerts();
+    renderHistory();
+}
+
+function renderAdminTable(){
+
+    const search=(document.getElementById("adminSearch").value || "").toLowerCase();
+
+    const filtered=products.filter(p=>
+        p.name.toLowerCase().includes(search)
+    );
+
+    document.getElementById("adminTableBody").innerHTML=
+        filtered.length
+        ? filtered.map(p=>{
+
+            const thumb=p.image
+                ? `<img src="${escapeHTML(p.image)}" alt="">`
+                : escapeHTML(p.emoji || "🛍️");
+
+            return `
+                <tr>
+                    <td>
+                        <div class="table-product">
+                            <div class="table-thumb">${thumb}</div>
+                            ${escapeHTML(p.name)}
+                        </div>
+                    </td>
+
+                    <td>₹${Number(p.price).toFixed(2)}</td>
+                    <td>${p.stock}</td>
+
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn btn-light"
+                                onclick="editProduct(${p.id})">Edit</button>
+
+                            <button class="btn btn-danger"
+                                onclick="deleteProduct(${p.id})">Delete</button>
+                        </div>
+                    </td>
+                </tr>
+            `;
+        }).join("")
+        : `<tr><td colspan="4">No matching products found.</td></tr>`;
+}
+
+function renderAlerts(){
+
+    const alerts=products.filter(p=>p.stock<=5);
+
+    document.getElementById("lowStockAlerts").innerHTML=
+        alerts.length
+        ? alerts.map(p=>`
+            <div class="alert-item">
+                <strong>${escapeHTML(p.name)}</strong>
+                <div style="margin-top:5px">
+                    ${p.stock===0
+                        ? "Out of stock — restock required."
+                        : `Only ${p.stock} units remaining.`}
+                </div>
+            </div>
+        `).join("")
+        : `<p style="font-size:12px;color:var(--muted)">
+            All products have sufficient stock.
+           </p>`;
+}
+
+function renderHistory(){
+
+    const history=priceHistory.slice(0,8);
+
+    document.getElementById("priceHistory").innerHTML=
+        history.length
+        ? history.map(h=>`
+            <div class="history-item">
+                <div>
+                    <strong>${escapeHTML(h.name)}</strong>
+                    <div style="color:var(--muted);margin-top:4px">
+                        ${escapeHTML(h.date)}
+                    </div>
+                </div>
+                <div style="text-align:right;white-space:nowrap">
+                    <span style="color:var(--muted)">₹${Number(h.oldPrice).toFixed(2)}</span>
+                    →
+                    <strong style="color:var(--green)">₹${Number(h.newPrice).toFixed(2)}</strong>
+                </div>
+            </div>
+        `).join("")
+        : `<p style="font-size:12px;color:var(--muted)">
+            No price changes recorded yet.
+           </p>`;
+}
+
+/* ===================================
+   INITIAL PAGE LOAD
+=================================== */
+
+renderHome();
+
+</script>
+
+</body>
+</html>
